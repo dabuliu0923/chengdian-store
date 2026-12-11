@@ -1,0 +1,130 @@
+{
+  "schema_version": "1",
+  "capabilities": [
+    "查询应用与发布状态",
+    "本地仓库初始化与推送",
+    "创建发布与轮询上线"
+  ],
+  "dependencies": [
+    {
+      "id": "lark-cli",
+      "type": "cli",
+      "required": true,
+      "auth_type": "oauth",
+      "capabilities": [
+        "查询应用与发布状态",
+        "本地仓库初始化与推送",
+        "创建发布与轮询上线"
+      ],
+      "checks": [
+        {
+          "id": "cli_present",
+          "type": "cli",
+          "required": true,
+          "command": "lark-cli"
+        },
+        {
+          "id": "cli_auth_status",
+          "type": "cli_probe",
+          "required": true,
+          "target": "lark-cli auth status"
+        },
+        {
+          "id": "cli_whoami",
+          "type": "auth_probe",
+          "required": true,
+          "target": "lark-cli whoami"
+        }
+      ],
+      "setup": {
+        "official_home_url": "https://www.npmjs.com/package/@larksuite/cli",
+        "official_docs_url": "https://github.com/larksuite/cli",
+        "download_url": "https://www.npmjs.com/package/@larksuite/cli",
+        "login_url": "https://open.feishu.cn/",
+        "credential_url": "https://open.feishu.cn/",
+        "console_path": [
+          "飞书开放平台 → 应用后台 → 凭据与基础信息"
+        ],
+        "scopes": [
+          "按当前命令域申请最小 scope"
+        ],
+        "credential_storage": "CLI 写入系统密钥链与本地配置；本技能不读取、不回显、不落盘凭据值",
+        "steps": [
+          "npx @larksuite/cli@latest install 安装官方包",
+          "lark-cli config init --new 配置应用凭证并在浏览器完成授权",
+          "lark-cli auth login --recommend 登录",
+          "lark-cli skills read lark-apps 读取权威命令文档"
+        ],
+        "verify": "lark-cli auth status 与 lark-cli whoami 均返回有效状态",
+        "rotate_or_revoke": "lark-cli auth logout 登出；应用密钥在开放平台应用后台轮换或撤销；+git-credential-init 刷新 git 凭证",
+        "security": "不在对话中粘贴完整 Token、密码、Cookie 或私钥；发布前取得用户明确确认",
+        "verified_at": "2026-12-11",
+        "applies_to_version": "1.0.0"
+      },
+      "degradation": [
+        {
+          "capability": "查询应用与发布状态",
+          "trigger": "lark-cli 未安装或未登录",
+          "fallback": "只输出命令清单与官方配置步骤，不执行任何查询",
+          "user_input": "由用户自行在终端完成安装与登录，并告知已完成",
+          "limitations": "无法验证应用存在性、发布状态与 online_url；标记未验证",
+          "evidence_label": "未验证",
+          "recovery": "按 references/setup-guide.md 完成安装登录后重新运行环境检查",
+          "stop_condition": "用户要求给出线上链接或发布结论但环境仍不可用"
+        },
+        {
+          "capability": "本地仓库初始化与推送",
+          "trigger": "CLI 已安装但 git 凭证刷新失败或平台侧连续两次同类故障",
+          "fallback": "停止自动化，报告原始错误与可能的环境限制，由用户在本地环境手动处理",
+          "user_input": "用户提供是否已解决环境问题的确认",
+          "limitations": "不验证远端分支状态；不改用废弃的 +html-publish 链路",
+          "evidence_label": "推断",
+          "recovery": "环境恢复后重新执行 +git-credential-init 与重试原 git 命令",
+          "stop_condition": "凭证刷新失败且无法证明隔离环境可用"
+        },
+        {
+          "capability": "创建发布与轮询上线",
+          "trigger": "审批处于 PENDING、服务端版本过旧提示、或发布返回 failed",
+          "fallback": "停止轮询并如实报告状态：PENDING 告知等待审批人；failed 只读取 error_logs 尾部；版本过旧建议更新后重试同一 release",
+          "user_input": "用户确认是否更新 CLI 或等待审批",
+          "limitations": "不假定当前用户为审批人；不硬编码最低版本；不宣称发布成功直到 +release-get 返回 finished",
+          "evidence_label": "部分验证",
+          "recovery": "审批完成后重检，或更新 CLI 后重跑原命令",
+          "stop_condition": "用户未确认发布，或同一平台故障连续出现两次"
+        }
+      ]
+    }
+  ],
+  "functional_degradations": [
+    {
+      "capability": "查询应用与发布状态",
+      "trigger": "CLI 未安装、未登录或探测不可用",
+      "fallback": "输出结构化命令清单与配置入口，不执行查询，不给线上状态结论",
+      "user_input": "用户确认安装登录已完成",
+      "limitations": "无法验证 app_id、发布状态与 online_url",
+      "evidence_label": "未验证",
+      "recovery": "完成配置后重新运行 check_environment.py",
+      "stop_condition": "任务要求线上状态结论但环境仍不可用"
+    },
+    {
+      "capability": "本地仓库初始化与推送",
+      "trigger": "git 凭证失效、密钥链在沙箱不可用或平台故障",
+      "fallback": "只给命令与排障步骤，不执行 git 写操作",
+      "user_input": "用户提供环境已恢复的确认",
+      "limitations": "不验证推送是否成功；禁止强推与直推 main",
+      "evidence_label": "未验证",
+      "recovery": "刷新凭证后重试；仍失败则停止并报告环境限制",
+      "stop_condition": "同一故障连续两次或用户未授权写操作"
+    },
+    {
+      "capability": "创建发布与轮询上线",
+      "trigger": "缺少发布确认、审批 PENDING 或平台侧故障",
+      "fallback": "停在确认或等待环节，输出当前状态与下一步选项",
+      "user_input": "用户明确确认发布的参数与影响，或确认等待审批",
+      "limitations": "不宣称发布成功，不把 finished 之外状态当作完成",
+      "evidence_label": "未验证",
+      "recovery": "取得确认或终态后继续原流程",
+      "stop_condition": "未获确认、审批未通过或平台连续两次同类失败"
+    }
+  ]
+}
