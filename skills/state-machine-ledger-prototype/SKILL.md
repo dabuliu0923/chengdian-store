@@ -1,8 +1,6 @@
 ---
 name: state-machine-ledger-prototype
 description: "构建任务状态机与虚拟账本结合的小型协作原型：抢单、冻结额度、结算、弃单、超时、仲裁的状态流转与资金守恒；资金操作原子化、三个独立时间锚点、单机模拟多人的诚实标注、相对增量断言验证。触发词：状态机、虚拟账本、抢单、冻结额度、资金守恒、模拟多人、互助跑腿、悬赏任务、结算、仲裁。"
-version: 1.0.0
-agent_created: true
 ---
 
 # State Machine Ledger Prototype

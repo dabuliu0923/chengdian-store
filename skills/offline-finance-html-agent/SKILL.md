@@ -1,8 +1,6 @@
 ---
 name: offline-finance-html-agent
 description: "构建、验证并交付离线单文件 HTML 财务智能体：Excel 浏览器原生解析、统一事件模型、现金流周度滚动预测、账龄回款概率、情景系数、安全线预警、资金缺口测算与经营盈利分析。触发词：财务智能体、现金流预测、资金预警、Excel 导入、账龄回款、盈利分析、离线财务看板、双击即开。"
-version: 1.0.0
-agent_created: true
 ---
 
 # 离线财务智能体

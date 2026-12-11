@@ -1,8 +1,6 @@
 ---
 name: miaoda-app-publish
 description: "妙搭（飞书/Lark 应用平台）应用的发布与排障工作流：git 凭证初始化、sprint/default 推送确认、release-create 与 release-get 轮询上线、白屏与 401 与构建失败的正确定位顺序。触发词：妙搭发布、上线应用、release-create、release-get、git 凭证、PAT、白屏、发布链接、部署到云端。"
-version: 1.0.0
-agent_created: true
 ---
 
 # 妙搭应用发布与排障

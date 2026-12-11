@@ -1,8 +1,6 @@
 ---
 name: browser-xlsx-deflate-parser
 description: "在无 CDN、无 SheetJS、无服务器的浏览器里原生解析 XLSX：把文件当 ZIP 读中央目录、解压共享字符串与工作表 XML、打分定位表头、字段别名映射；提供纯 JS raw DEFLATE inflate 在 file:// 下的兼容方案与 zlib 对照自检。触发词：浏览器读 Excel、XLSX 解析、DEFLATE 解压、离线导入 Excel、表头识别、file:// 打不开、不用 SheetJS。"
-version: 1.0.0
-agent_created: true
 ---
 
 # 浏览器端 XLSX 与 raw DEFLATE 解析

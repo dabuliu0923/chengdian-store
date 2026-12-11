@@ -1,8 +1,6 @@
 ---
 name: equipment-valuation-model
 description: "把机器设备评估准则里的公式落地为可编码的确定性计算：成本法连乘与综合成新率、实体性功能性经济性三贬测算、CAPM/WACC/DCF 折现率三件套；含口径冲突取舍、合规左移、参数审计轨迹与评估师复核边界。触发词：机器设备评估、成本法、成新率、三类贬值、折现率、CAPM、WACC、DCF、评估师副驾驶、资产评估工具。"
-version: 1.0.0
-agent_created: true
 ---
 
 # 机器设备评估模型落地

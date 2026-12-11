@@ -1,8 +1,6 @@
 ---
 name: single-file-app-debug-hardening
 description: "诊断并加固单文件 HTML 应用的两类疑难问题：白屏、点击无反应、预览面板打不开时按环境先于代码的决策树定位；把依赖 CDN 的应用改造成零外部依赖的自包含版本。触发词：白屏、打不开、点击没反应、预览面板、零依赖、离线、双击即开、加固、F12 打不开。"
-version: 1.0.0
-agent_created: true
 ---
 
 # 单文件应用 · 白屏诊断与零依赖加固
