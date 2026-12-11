@@ -15,6 +15,9 @@
 │   ├── browser-xlsx-deflate-parser/     浏览器 XLSX 解析（微技能）
 │   ├── equipment-valuation-model/       机器设备评估模型（微技能）
 │   └── miaoda-app-publish/              妙搭发布与排障（微技能）
+├── 旧版归档/                    本机曾装过的旧版 single-file-app-workflow（对照与回滚用）
+│   ├── README.md                        两版差异与回滚说明
+│   └── single-file-app-workflow/        旧版 4 文件（英文描述版）
 ├── 经验卡片/                    16 张出彩点卡片 + 合成指南
 └── 素材附件/
     └── reusable_finance_kit.py          财务审核代码模板（Python 标准库）
