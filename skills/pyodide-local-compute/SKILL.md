@@ -1,7 +1,8 @@
 ---
 name: pyodide-local-compute
 description: 浏览器内用 Pyodide 复用既有 Python 算法链的落地与排错规范。当需要在前端本地计算（不上传服务器、不另写 JS 版算法）、拖入数据文件后在浏览器出报告，或排查 Pyodide 导入失败、sqlite3 缺失、srcdoc 路径解析失败、缓存旧源码、异步数据总线竞态时使用。
-agent_created: true
+metadata:
+  version: "1.0.0"
 ---
 
 # 浏览器内 Pyodide 本地计算链

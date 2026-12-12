@@ -1,7 +1,8 @@
 ---
 name: iframe-workbench-debug
 description: srcdoc 多窗口工作台的构建、联动与真实浏览器调试规范。当需要在单个 HTML 里做多 iframe 仪表盘、窗口拖拽贴靠、跨窗口选中联动、移动端降级，或排查"按钮有监听器却点不动""列表 0 条但计数正常""窗口改了样式没生效"时使用。
-agent_created: true
+metadata:
+  version: "1.0.0"
 ---
 
 # srcdoc 多窗口工作台构建与调试
@@ -32,7 +33,7 @@ agent_created: true
 - 父页面把 JSON blob 以 `<script type="application/json">` 的 `textContent` 注入，避免 JS 字符串转义问题。
 - ready/data 握手：`wb:ready` / `wb:data`，带 `win` 标识只给对应窗口注入其需要的 blob。
 - 依赖 blob 的业务 JS 必须等数据到位再执行；窗口自己有 `__wbBoot` 就不重复包裹。
-- 选中消息带 `{source, wxid, label}` + 总闸；后开窗口靠缓存的 `lastSelection` 补发；目标窗口已开时只高亮不重复创建。
+- 选中消息带 `{source, itemId, label}`（来源窗口 / 条目唯一标识 / 显示名，字段名按业务自定义）+ 总闸；后开窗口靠缓存的 `lastSelection` 补发；目标窗口已开时只高亮不重复创建。
 - 新窗补发要去重：只有"已打开"才直接 postMessage，否则同一条数据会被消费两次。
 
 ## 真实浏览器调试（最重要）

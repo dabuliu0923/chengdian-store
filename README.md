@@ -73,7 +73,7 @@
 
 ## 版本与安装
 
-原 7 个技能内容版本均为 1.0.0，frontmatter 已按当时严格校验器要求移除 `version`/`agent_created` 字段。2026-12-12 新增的 3 个技能按当前技能规范**保留了 `agent_created: true`**，两代头部字段不同属已知差异，均已通过各自版本的校验器；安装时按目标环境要求取舍。**这份归档不自动安装**：
+全部 10 个技能内容版本均为 1.0.0，frontmatter 仅含允许字段 `name`/`description`/`metadata`（版本写在 `metadata.version` 里）。2026-12-12 新增的 3 个技能最初带过一个不被严格校验器接受的额外键，已移除并通过严格版 `quick_validate.py`；安装说明见 `微信画像三技能-安装说明.md`。**这份归档不自动安装**：
 
 - **WorkBuddy 环境**：把对应技能文件夹复制到用户级目录 `~/.workbuddy/skills/`。
 - **豆包环境**：复制到 `C:\Users\ASUS\Doubao\skills`（当前为空目录），放错位置不会被加载。
